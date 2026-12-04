@@ -12,17 +12,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: civic, confident, Naija premium — a money tool built like a state project.
-   IDEA: a sealed personal vault: pay, set your PIN, your own encrypted Naira Brain opens.
-   PICTURE: the working app itself, then a phone that wears your widgets.
+/* VOICE: civic, confident, Naija premium — a money coach built like a state project.
+   IDEA: a sealed personal vault that trains you to spend well and save bountifully.
+   PICTURE: the working app itself — tracker, goals, Money School, style room.
    COLOUR and TYPE: milk ground, flag green, owambe gold; Public Sans throughout.
-   LAYOUT: one centred app column, phone preview beside it on wide screens. */
+   LAYOUT: one centred app column; on the pay screen a short "how it works" beside it. */
 :root{color-scheme:light dark;--bg:light-dark(#efeadf,#14130f);--ink:light-dark(#1b1a17,#f1ede4);--sub:light-dark(#6b665c,#a8a296)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -30,88 +29,81 @@ button{cursor:pointer}:focus-visible{outline:3px solid #c9a227;outline-offset:2p
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.brand svg{width:34px;height:34px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand svg{width:34px;height:34px}
 .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#0b7a45;color:#fff}
-.wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,360px);gap:32px;justify-content:center;padding:8px max(4vw,12px) 40px;align-items:start}
+.wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,340px);gap:32px;justify-content:center;padding:8px max(4vw,12px) 40px;align-items:start}
+body.inapp .wrap{grid-template-columns:minmax(0,480px)}body.inapp .side,body.inapp .pill{display:none}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,480px)}}
 </style>
 <header class="top">
-  <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b7a45"/><path d="M12 29V11l16 18V11M9 18h22M9 23h22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Naira Brain
-  </div>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b7a45"/><path d="M12 29V11l16 18V11M9 18h22M9 23h22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Naira Brain</div>
   <span class="pill">Premium · ₦7,500 once</span>
 </header>
 
 <style>
-.app{--a-bg:#f7f3ea;--a-card:#fffdf8;--a-ink:#1b1a17;--a-sub:#6b665c;--a-acc:#0b7a45;--a-acc2:#c9a227;--a-line:#e7e0d1;--a-on:#fff;
-  background:var(--a-bg);color:var(--a-ink);border-radius:28px;border:1px solid var(--a-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);overflow:hidden;position:relative;min-height:640px;transition:background .35s,color .35s}
+.app{--a-bg:#f7f3ea;--a-card:#fffdf8;--a-ink:#1b1a17;--a-sub:#6b665c;--a-acc:#0b7a45;--a-acc2:#c9a227;--a-line:#e7e0d1;--a-on:#fff;background:var(--a-bg);color:var(--a-ink);border-radius:28px;border:1px solid var(--a-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);overflow:hidden;position:relative;min-height:640px;transition:background .35s,color .35s}
 .app .pat{position:absolute;inset:0;pointer-events:none;opacity:.5}
 .scr{position:relative;padding:22px 20px 26px;display:none}.scr.on{display:block}
 .h1{font-size:clamp(30px,7vw,40px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
-.h2{font-size:20px;font-weight:800;margin:0 0 8px}
+.h2{font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.2}
 .sub{color:var(--a-sub);font-size:15px;margin:0 0 16px}
 .card{background:var(--a-card);border:1px solid var(--a-line);border-radius:18px;padding:16px;margin-bottom:12px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:0;background:var(--a-acc);color:var(--a-on);font-weight:700;text-decoration:none;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:0;background:var(--a-acc);color:var(--a-on);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
 .btn.ghost{background:transparent;color:var(--a-ink);border:1.5px solid var(--a-line)}
 .btn.sm{width:auto;min-height:44px;padding:0 16px;margin:0}
 label{display:block;font-size:13px;font-weight:600;color:var(--a-sub);margin:12px 0 6px}
-.in{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--a-line);background:var(--a-card);padding:0 14px;font-size:16px}
-.in:focus{border-color:var(--a-acc);outline:none}
-.err{color:#d6342c;font-size:14px;min-height:20px;margin:8px 0 0}
-.note{font-size:13px;color:var(--a-sub);margin:10px 0 0}
+.in{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--a-line);background:var(--a-card);padding:0 14px;font-size:16px}.in:focus{border-color:var(--a-acc);outline:none}
+.err{color:#d6342c;font-size:14px;min-height:20px;margin:8px 0 0}.note{font-size:13px;color:var(--a-sub);margin:10px 0 0}
 .grid3d{position:relative;height:150px;margin:-22px -20px 14px;overflow:hidden;background:#0c0c0c;perspective:300px}
 .grid3d i{position:absolute;inset:-40% -50% 0;transform:rotateX(62deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 44px);animation:run 6s linear infinite}
 @keyframes run{to{background-position:0 0,0 44px}}
-.grid3d b{position:absolute;left:20px;bottom:18px;color:#fff;font-size:56px;font-weight:800;line-height:1;letter-spacing:-1px}
-.grid3d b small{display:block;font-size:13px;font-weight:600;color:#c9a227;letter-spacing:0;margin-bottom:6px}
-.perks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.perks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.perks li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--a-acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+.grid3d b{position:absolute;left:20px;bottom:18px;color:#fff;font-size:56px;font-weight:800;line-height:1;letter-spacing:-1px}.grid3d b small{display:block;font-size:13px;font-weight:600;color:#c9a227;letter-spacing:0;margin-bottom:6px}
+.inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tease{background:var(--a-card);border:1px solid var(--a-line);border-radius:16px;padding:14px;position:relative}
+.tease b{display:block;font-size:15px;line-height:1.25;margin:6px 0 4px}.tease span{font-size:13px;color:var(--a-sub);display:block}
+.tease .lk{position:absolute;top:12px;right:12px;width:18px;height:18px;color:var(--a-acc2)}
+.tease .num{font-size:26px;font-weight:800;color:var(--a-acc);line-height:1}
+.qt{border-left:4px solid var(--a-acc2);padding:4px 0 4px 14px;margin:0}.qt p{margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.4}.qt cite{font-style:normal;font-size:13px;color:var(--a-sub)}
 .seg{display:flex;gap:6px;background:var(--a-card);border:1px solid var(--a-line);border-radius:14px;padding:4px}
-.seg button{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:14px;color:var(--a-sub)}
-.seg button.on{background:var(--a-acc);color:var(--a-on)}
+.seg button{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:14px;color:var(--a-sub)}.seg button.on{background:var(--a-acc);color:var(--a-on)}
 </style>
 <main class="wrap">
 <section class="app" id="app" aria-live="polite">
   <div class="pat" id="pat"></div>
 
-  <!-- 1. Paywall -->
   <div class="scr on" id="s-pay">
     <div class="grid3d"><i></i><b><small>One payment. Yours for life.</small>₦7,500</b></div>
-    <h1 class="h1">Your own private Naira Brain</h1>
-    <p class="sub">Pay once, set your PIN, and get a vault only you can open — with Naija themes and lock-screen widgets.</p>
-    <div class="card"><ul class="perks">
-      <li>Your own login, with your money data encrypted on your phone</li>
-      <li>12 theme modes — Milk, Dark, Night, Day, Warm, Naija Green, Ankara, Adire, Danfo, Owambe and more</li>
-      <li>Widgets for iPhone and Samsung lock screen and home screen</li>
-      <li>Type spending like you talk: “suya 2500, bolt 4k, data 1.5k”</li>
-    </ul></div>
+    <h1 class="h1">Spend smart. Save bountifully.</h1>
+    <p class="sub">Your own private money coach: track every naira, hit your goals, and level up in Money School — sealed with your PIN.</p>
+    <div class="inside">
+      <div class="tease"><svg class="lk" viewBox="0 0 20 20"><path d="M6 9V6a4 4 0 018 0v3M4 9h12v9H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="num">18</span><b>Money School lessons</b><span>6 levels, quizzes, XP and ranks up to Odogwu of Money</span></div>
+      <div class="tease"><svg class="lk" viewBox="0 0 20 20"><path d="M6 9V6a4 4 0 018 0v3M4 9h12v9H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="num">52</span><b>Week Naira challenge</b><span>Save your way to ₦689,000, plus your own goals</span></div>
+      <div class="tease"><svg class="lk" viewBox="0 0 20 20"><path d="M6 9V6a4 4 0 018 0v3M4 9h12v9H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="num">12</span><b>Themes + widgets</b><span>Naija Green, Ankara, Adire, Danfo, Owambe and more</span></div>
+      <div class="tease"><svg class="lk" viewBox="0 0 20 20"><path d="M6 9V6a4 4 0 018 0v3M4 9h12v9H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="num" id="qCount">25</span><b>Words from great minds</b><span>Daily money wisdom on saving, spending and giving</span></div>
+    </div>
+    <div class="card"><blockquote class="qt" id="payQuote"></blockquote></div>
     <a class="btn" id="payBtn" href="#" rel="noopener">Pay ₦7,500 with Paystack</a>
     <button class="btn ghost" id="paidBtn">I’ve paid — set up my vault</button>
-    <button class="btn ghost" id="demoBtn">Try the demo first</button>
+    <button class="btn ghost" id="demoBtn">Take a free peek</button>
     <button class="btn ghost" id="toLogin">I already have a vault — log in</button>
-    <p class="note" id="payNote">Paystack sends you a reference (like T123456789) after payment. Keep it.</p>
+    <p class="note" id="payNote">After paying, Paystack shows a reference like T123456789. Keep it — you’ll need it next.</p>
   </div>
 
-  <!-- 2. Create vault -->
   <div class="scr" id="s-make">
     <h2 class="h1">Seal your vault</h2>
-    <p class="sub">Your PIN locks everything. We can’t see it and we can’t reset it, so keep it safe.</p>
+    <p class="sub">Your PIN locks everything. Nobody can see it or reset it — not even us — so keep it safe.</p>
     <form id="makeF" autocomplete="off">
       <label for="mRef">Paystack reference</label><input class="in" id="mRef" placeholder="e.g. T123456789">
       <label for="mUser">Choose a username</label><input class="in" id="mUser" placeholder="e.g. dreez" autocapitalize="none">
       <label for="mPin">PIN (4–8 digits)</label><input class="in" id="mPin" type="password" inputmode="numeric" maxlength="8">
       <label for="mPin2">Type the PIN again</label><input class="in" id="mPin2" type="password" inputmode="numeric" maxlength="8">
-      <label for="mBud">Monthly budget (₦, optional)</label><input class="in" id="mBud" inputmode="numeric" placeholder="150,000">
+      <label for="mBud">Monthly spending limit (₦, optional)</label><input class="in" id="mBud" inputmode="numeric" placeholder="150,000">
       <p class="err" id="makeErr"></p>
       <button class="btn" type="submit">Create my encrypted vault</button>
       <button class="btn ghost" type="button" data-go="s-pay">Back</button>
     </form>
   </div>
 
-  <!-- 3. Login -->
   <div class="scr" id="s-login">
     <h2 class="h1">Welcome back</h2>
     <p class="sub">Unlock your Naira Brain with your PIN.</p>
@@ -127,10 +119,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--a-sub);margin:12p
 <style>
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .hi{font-weight:800;font-size:18px}.hi small{display:block;font-weight:500;font-size:13px;color:var(--a-sub)}
-.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--a-sub)}
+.lab{font-size:13px;color:var(--a-sub);font-weight:600}
 .big{font-size:clamp(40px,11vw,56px);font-weight:800;line-height:1;letter-spacing:-1px;white-space:nowrap}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--a-sub);margin-top:10px;flex-wrap:wrap}
-.meter{height:10px;border-radius:99px;background:var(--a-line);overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--a-acc);border-radius:99px;transition:width .4s}
+.meter{height:10px;border-radius:99px;background:var(--a-line);overflow:hidden;margin-top:8px;display:flex}.meter i{display:block;height:100%;background:var(--a-acc);border-radius:99px;transition:width .4s}
+.meter.split i{border-radius:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--a-sub);margin-top:8px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
 .add{display:flex;gap:8px}.add .in{flex:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{border:1px solid var(--a-line);background:var(--a-card);border-radius:99px;padding:0 12px;min-height:36px;font-size:13px}
@@ -139,26 +133,26 @@ label{display:block;font-size:13px;font-weight:600;color:var(--a-sub);margin:12p
 .row b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--a-sub);font-size:13px}
 .amt{font-weight:700;white-space:nowrap}
 .x{width:44px;height:44px;border:0;background:transparent;color:var(--a-sub);font-size:20px;border-radius:10px}
-.cbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}
-.cbar span:last-child{white-space:nowrap;font-weight:600}
-.tabs{position:sticky;bottom:0;display:flex;gap:6px;padding:10px 14px 14px;background:color-mix(in srgb,var(--a-bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--a-line)}
+.cbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}.cbar span:last-child{white-space:nowrap;font-weight:600}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a-acc) var(--p),var(--a-line) 0)}
+.ring b{width:66px;height:66px;border-radius:50%;background:var(--a-card);display:grid;place-items:center;font-size:24px;font-weight:800}
+.verdict{margin-top:10px;padding:12px;border-radius:12px;background:var(--a-bg);font-size:15px;display:none}.verdict.on{display:block}
+.tabs{position:sticky;bottom:0;display:flex;gap:4px;padding:10px 10px 14px;background:color-mix(in srgb,var(--a-bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--a-line);z-index:3}
 .tabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:14px;color:var(--a-sub)}
 .tabs button.on{background:var(--a-card);color:var(--a-acc);box-shadow:0 1px 0 var(--a-line)}
 .pane{display:none}.pane.on{display:block}
 .empty{text-align:center;color:var(--a-sub);padding:18px 0;font-size:15px}
-.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;gap:12px;align-items:center;z-index:5;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;gap:12px;align-items:center;z-index:9;max-width:92%}
 .toast.on{display:flex}.toast button{border:0;background:transparent;color:var(--a-acc2);font-weight:800;min-height:32px}
 </style>
-  <!-- 4. The private app -->
   <div class="scr" id="s-app" style="padding-bottom:0">
-    <div class="bar">
-      <div class="hi" id="hello">Hello<small>Your vault is open</small></div>
-      <button class="btn ghost sm" id="logout">Lock</button>
-    </div>
+    <div class="bar"><div class="hi" id="hello">Hello<small></small></div><button class="btn ghost sm" id="logout">Lock</button></div>
 
+    <!-- MONEY -->
     <div class="pane on" id="p-home">
       <div class="card">
-        <div class="lock">Spent today</div>
+        <div class="lab">Spent today</div>
         <div class="big" id="today">₦0</div>
         <div class="kv"><span id="monthTxt">This month ₦0</span><span id="budTxt"></span></div>
         <div class="meter"><i id="budBar" style="width:0"></i></div>
@@ -169,50 +163,116 @@ label{display:block;font-size:13px;font-weight:600;color:var(--a-sub);margin:12p
         <div class="add"><input class="in" id="say" placeholder="suya 2500, bolt 4k, $20 netflix"><button class="btn sm" type="submit">Add</button></div>
         <div class="chips" id="quick"></div>
       </form>
+      <div class="card"><div class="lab" style="margin-bottom:8px">Word for today</div><blockquote class="qt" id="dayQuote"></blockquote><button class="btn ghost sm" id="nextQ" style="margin-top:12px">Another word</button></div>
+      <div class="card score">
+        <div class="ring" id="scoreRing" style="--p:0%"><b id="scoreN">0</b></div>
+        <div><div class="h2" style="margin:0">Smart Money Score</div><div class="note" id="scoreTxt" style="margin-top:4px"></div></div>
+      </div>
+      <div class="card">
+        <div class="h2">Before you buy</div>
+        <div class="add"><input class="in" id="ckP" inputmode="numeric" placeholder="Price, e.g. 25000"><select class="in" id="ckT" style="flex:0 0 8.5em"><option value="want">It’s a want</option><option value="need">It’s a need</option></select></div>
+        <button class="btn" id="ckBtn">Check it</button>
+        <div class="verdict" id="ckV"></div>
+      </div>
+      <div class="card"><div class="h2">Needs, wants and giving</div>
+        <div class="meter split" id="nwBar"></div>
+        <div class="legend" id="nwLeg"></div></div>
       <div class="card"><div class="h2">Where it went this month</div><div id="cats"></div></div>
       <div class="card"><div class="h2">Recent</div><div class="rows" id="list"></div></div>
     </div>
 
 <style>
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.th{border:2px solid var(--a-line);border-radius:16px;padding:0;overflow:hidden;background:none;text-align:left}
-.th.on{border-color:var(--a-acc)}
-.th .sw{height:64px;position:relative}
-.th .sw i{position:absolute;left:10px;bottom:10px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
-.th .sw i+i{left:28px}
-.th span{display:block;padding:8px 10px;font-weight:700;font-size:14px;background:var(--a-card)}
-.th span small{display:block;font-weight:500;color:var(--a-sub);font-size:12px}
+.goal{padding:12px 0;border-top:1px solid var(--a-line)}.goal:first-of-type{border-top:0}
+.goal .gt{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;font-weight:700;flex-wrap:wrap}.goal .gt>span{white-space:nowrap;font-size:14px;color:var(--a-sub)}
+.goal .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--a-bg);color:var(--a-sub);margin-left:6px}
+.goal .add{margin-top:8px}.goal .add .in{min-height:44px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.wk button{min-height:44px;border-radius:10px;border:1px solid var(--a-line);background:var(--a-bg);font-size:13px;font-weight:700;color:var(--a-sub)}
+.wk button.on{background:var(--a-acc);color:var(--a-on);border-color:var(--a-acc)}
+details{border-top:1px solid var(--a-line);padding:10px 0}details summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details ul{margin:8px 0 0;padding-left:20px;font-size:15px}details li{margin-bottom:6px}
 </style>
-    <div class="pane" id="p-theme">
-      <h2 class="h2">Theme modes</h2>
-      <p class="sub">Pick your look. It’s saved inside your vault.</p>
-      <div class="themes" id="themes"></div>
+    <!-- SAVE -->
+    <div class="pane" id="p-save">
+      <div class="card">
+        <div class="h2">Your goals</div>
+        <div id="goals"></div>
+        <form id="goalF" style="margin-top:8px">
+          <label for="gN">New goal</label><input class="in" id="gN" placeholder="e.g. Rent 2027, Laptop, Studio mic">
+          <div class="add" style="margin-top:8px"><input class="in" id="gT" inputmode="numeric" placeholder="Target ₦"><select class="in" id="gK" style="flex:0 0 7.5em"><option value="save">Saving</option><option value="give">Giving</option></select></div>
+          <button class="btn" type="submit">Add goal</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="h2">52-week Naira challenge</div>
+        <p class="sub" style="margin:0">Week 1 save ₦500, week 2 ₦1,000… week 52 ₦26,000. Tap each week you complete.</p>
+        <div class="kv"><span id="wkTxt"></span><span id="wkLeft"></span></div>
+        <div class="meter"><i id="wkBar" style="width:0"></i></div>
+        <div class="wk" id="wk"></div>
+      </div>
+      <div class="card">
+        <div class="h2">No-spend days</div>
+        <p class="sub" style="margin:0 0 4px">A day you spend nothing extra. Aim for one a week.</p>
+        <div class="kv"><span id="nsTxt"></span></div>
+        <button class="btn" id="nsBtn">Today was a no-spend day</button>
+      </div>
+      <div class="card">
+        <div class="h2">Tips that work</div>
+        <details open><summary>How to save easily</summary><ul id="tipsS"></ul></details>
+        <details><summary>How to give wisely</summary><ul id="tipsG"></ul></details>
+      </div>
     </div>
 
 <style>
-.phone{width:min(300px,100%);aspect-ratio:9/19.5;margin:6px auto 12px;border-radius:44px;padding:10px;background:#111;box-shadow:inset 0 0 0 2px #333,0 24px 40px -20px rgba(0,0,0,.6)}
+.rank{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.rank b{font-size:26px;font-weight:800;line-height:1.1}
+.lvl{border:1px solid var(--a-line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--a-card)}
+.lvl.lock{opacity:.6}.lvl h3{margin:0 0 2px;font-size:17px}.lvl small{color:var(--a-sub);font-size:13px}
+.ls{display:grid;gap:6px;margin-top:10px}
+.ls button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-bg);padding:0 12px;text-align:left;font-weight:600;font-size:15px}
+.ls button i{font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--a-line);color:var(--a-sub);white-space:nowrap}
+.ls button.done i{background:var(--a-acc);color:var(--a-on)}
+.qlist{display:grid;gap:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:30}.ov.on{display:flex}
+.sheet{background:var(--a-card);color:var(--a-ink);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.opt{display:block;width:100%;text-align:left;min-height:50px;border-radius:12px;border:1.5px solid var(--a-line);background:var(--a-bg);padding:10px 14px;margin-top:8px;font-size:15px;font-weight:600}
+.opt.ok{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--a-card))}.opt.no{border-color:#d6342c;background:color-mix(in srgb,#d6342c 12%,var(--a-card))}
+</style>
+    <!-- SCHOOL -->
+    <div class="pane" id="p-school">
+      <div class="card">
+        <div class="rank"><div><div class="lab">Your rank</div><b id="rankN">Spender</b></div><div class="lab" id="xpTxt"></div></div>
+        <div class="meter"><i id="xpBar" style="width:0"></i></div>
+        <div class="kv"><span id="lesTxt"></span><span id="strTxt"></span></div>
+      </div>
+      <h2 class="h2" style="margin:16px 2px 10px">Money School</h2>
+      <div id="levels"></div>
+      <div class="card" style="margin-top:6px"><div class="h2">Words from great minds</div><div class="qlist" id="qlist"></div></div>
+    </div>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.th{border:2px solid var(--a-line);border-radius:16px;padding:0;overflow:hidden;background:none;text-align:left;position:relative}.th.on{border-color:var(--a-acc)}
+.th .sw{height:60px;position:relative}.th .sw i{position:absolute;left:10px;bottom:10px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}.th .sw i+i{left:28px}
+.th span{display:block;padding:8px 10px;font-weight:700;font-size:14px;background:var(--a-card)}.th span small{display:block;font-weight:500;color:var(--a-sub);font-size:12px}
+.th em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#111;color:#fff}
+.phone{width:min(300px,100%);aspect-ratio:9/19.5;margin:12px auto;border-radius:44px;padding:10px;background:#111;box-shadow:inset 0 0 0 2px #333,0 24px 40px -20px rgba(0,0,0,.6)}
 .ph{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;container-type:inline-size;font-family:-apple-system,"SF Pro Display","Samsung One",system-ui,sans-serif}
-.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:22px;background:#000;border-radius:20px;z-index:2}
-.and .isl{width:10px;height:10px;top:12px;border-radius:50%}
-.clk{position:absolute;top:13%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
-.clk .d{font-size:5cqw;font-weight:600}.clk .t{font-size:24cqw;font-weight:700;line-height:1;letter-spacing:-1px}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:22px;background:#000;border-radius:20px;z-index:2}.and .isl{width:10px;height:10px;top:12px;border-radius:50%}
+.clk{position:absolute;top:13%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}.clk .d{font-size:5cqw;font-weight:600}.clk .t{font-size:24cqw;font-weight:700;line-height:1;letter-spacing:-1px}
 .and .clk{text-align:left;padding-left:9%}.and .clk .t{font-size:21cqw;font-weight:400}
-.lw{position:absolute;top:44%;left:7%;right:7%;display:flex;gap:4%;justify-content:center;flex-wrap:wrap}
-.and .lw{justify-content:flex-start}
-.inl{position:absolute;top:9%;left:0;right:0;text-align:center;color:#fff;font-size:4.4cqw;font-weight:600}
-.and .inl{text-align:left;padding-left:10%;top:10%}
+.lw{position:absolute;top:44%;left:7%;right:7%;display:flex;gap:4cqw;justify-content:center;flex-wrap:wrap}.and .lw{justify-content:flex-start}
+.inl{position:absolute;top:9%;left:0;right:0;text-align:center;color:#fff;font-size:4.4cqw;font-weight:600}.and .inl{text-align:left;padding-left:10%;top:10%}
 .wg{color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border-radius:5cqw;padding:3.5cqw}
-.ring{width:22cqw;height:22cqw;border-radius:50%;padding:0;display:grid;place-items:center;text-align:center;font-size:3.8cqw;font-weight:700;line-height:1.1}
+.wring{width:22cqw;height:22cqw;border-radius:50%;padding:0;display:grid;place-items:center;text-align:center;font-size:3.8cqw;font-weight:700;line-height:1.1}
 .rect{width:48cqw;font-size:3.8cqw;line-height:1.25}.rect b{font-size:5.6cqw;display:block}
 .mt{height:1.6cqw;border-radius:9px;background:rgba(255,255,255,.3);margin-top:1.6cqw;overflow:hidden}.mt i{display:block;height:100%;background:#fff}
 .hs{position:absolute;inset:12% 6% 6%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:20cqw;gap:4cqw}
-.ic{border-radius:5cqw;background:rgba(255,255,255,.22)}
-.and .ic{border-radius:50%;transform:scale(.82)}
-.hw{border-radius:5cqw;padding:4cqw;font-size:3.8cqw;line-height:1.25;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden}
-.hw b{display:block;font-size:7cqw;line-height:1.05;margin:1cqw 0}
+.ic{border-radius:5cqw;background:rgba(255,255,255,.22)}.and .ic{border-radius:50%;transform:scale(.82)}
+.hw{border-radius:5cqw;padding:4cqw;font-size:3.8cqw;line-height:1.25;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden}.hw b{display:block;font-size:7cqw;line-height:1.05;margin:1cqw 0}
 .hw.s{grid-column:span 2;grid-row:span 2}.hw.m{grid-column:span 4;grid-row:span 2}.hw.l{grid-column:span 4;grid-row:span 4}
 .hw .cl{display:flex;justify-content:space-between;gap:2cqw;margin-top:1.6cqw}
-.wk{display:flex;align-items:flex-end;gap:2cqw;height:24cqw;margin-top:3cqw}.wk i{flex:1;border-radius:1.5cqw 1.5cqw 0 0;min-height:3%}
+.wkc{display:flex;align-items:flex-end;gap:2cqw;height:24cqw;margin-top:3cqw}.wkc i{flex:1;border-radius:1.5cqw 1.5cqw 0 0;min-height:3%}
 .wlist{display:grid;gap:8px}
 .wopt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--a-line);border-radius:14px;background:var(--a-card);min-height:56px}
 .wopt b{display:block;font-size:15px}.wopt small{color:var(--a-sub);font-size:13px}
@@ -220,58 +280,57 @@ label{display:block;font-size:13px;font-weight:600;color:var(--a-sub);margin:12p
 .sw2::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw2[aria-pressed=true]{background:var(--a-acc)}.sw2[aria-pressed=true]::after{left:23px}
 </style>
-    <div class="pane" id="p-wid">
-      <h2 class="h2">Lock screen and home screen widgets</h2>
-      <p class="sub">Choose your phone and the widgets you want. The preview uses your theme and real numbers.</p>
-      <div class="seg" id="osSeg" style="margin-bottom:8px"><button data-os="ios" class="on">iPhone</button><button data-os="and">Samsung</button></div>
-      <div class="seg" id="scSeg"><button data-sc="lock" class="on">Lock screen</button><button data-sc="home">Home screen</button></div>
-      <div class="phone"><div class="ph" id="ph"></div></div>
-      <div class="wlist" id="wlist"></div>
-      <button class="btn" id="wallBtn">Make my lock-screen wallpaper</button>
-      <div class="card" style="margin-top:12px">
-        <div class="h2" id="howT">Put it on your iPhone</div>
-        <ol id="how" style="margin:0;padding-left:20px;font-size:15px"></ol>
+    <!-- STYLE: themes + widgets together -->
+    <div class="pane" id="p-style">
+      <h2 class="h2">Style room</h2>
+      <p class="sub">Pick your theme, then see it on your lock screen and home screen widgets.</p>
+      <div class="themes" id="themes"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="h2">Widgets</div>
+        <div class="seg" id="osSeg" style="margin-bottom:8px"><button data-os="ios" class="on">iPhone</button><button data-os="and">Samsung</button></div>
+        <div class="seg" id="scSeg"><button data-sc="lock" class="on">Lock screen</button><button data-sc="home">Home screen</button></div>
+        <div class="phone"><div class="ph" id="ph"></div></div>
+        <div class="wlist" id="wlist"></div>
+        <button class="btn" id="wallBtn">Make my lock-screen wallpaper</button>
       </div>
+      <div class="card"><div class="h2" id="howT">Put it on your iPhone</div><ol id="how" style="margin:0;padding-left:20px;font-size:15px"></ol></div>
     </div>
     <div style="height:14px"></div>
-    <nav class="tabs" aria-label="Sections">
-      <button data-p="p-home" class="on">Money</button><button data-p="p-theme">Themes</button><button data-p="p-wid">Widgets</button>
-    </nav>
+    <nav class="tabs" aria-label="Sections"><button data-p="p-home" class="on">Money</button><button data-p="p-save">Save</button><button data-p="p-school">School</button><button data-p="p-style">Style</button></nav>
   </div>
+
+  <div class="ov" id="lesson"><div class="sheet" id="lesBody"></div></div>
+  <div class="ov" id="lockM"><div class="sheet">
+    <div class="h2">Unlock the full Naira Brain</div>
+    <p class="sub">This is part of Premium. One payment of ₦7,500 opens all 18 lessons, every theme, goals, challenges and your own encrypted vault.</p>
+    <button class="btn" id="lockPay">Get Premium — ₦7,500</button><button class="btn ghost" id="lockClose">Keep peeking</button>
+  </div></div>
   <div class="toast" id="toast"><span id="toastT"></span><button id="undo">Undo</button></div>
 </section>
 
 <style>
-.side{position:sticky;top:20px}
-.side h3{font-size:22px;line-height:1.15;margin:0 0 8px}
-.side p{color:var(--sub);margin:0 0 14px;font-size:15px}
+.side{position:sticky;top:20px}.side h3{font-size:22px;line-height:1.15;margin:0 0 8px}.side p{color:var(--sub);margin:0 0 14px;font-size:15px}
 .steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;font-size:15px}
 .steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:#0b7a45;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
-.box{border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:16px;padding:14px;font-size:14px;color:var(--sub)}
-.box b{color:var(--ink)}
 @media(max-width:900px){.side{position:static}}
 </style>
 <aside class="side">
-  <h3>How premium access works</h3>
-  <p>One flow, from payment to a vault on the user’s own phone.</p>
+  <h3>How it works</h3>
+  <p>Three steps to your own private money coach.</p>
   <ol class="steps">
-    <li><span><b>Pay ₦7,500</b> through your Paystack link. Money settles to your account.</span></li>
-    <li><span><b>Enter the reference</b> and choose a username and PIN.</span></li>
-    <li><span><b>The vault is sealed.</b> Spending, budget, theme and widgets are locked with AES-256 using a key made from their PIN. Without the PIN, the saved data is unreadable.</span></li>
-    <li><span><b>They style it</b> with theme modes and pick widgets for iPhone or Samsung.</span></li>
+    <li><span><b>Pay ₦7,500 once</b> with Paystack — card, transfer or USSD.</span></li>
+    <li><span><b>Enter your reference</b>, pick a username and a PIN.</span></li>
+    <li><span><b>Your vault opens.</b> Everything you save is encrypted with your PIN, on your own phone.</span></li>
   </ol>
-  <div class="box"><b>Prototype note.</b> The payment reference isn’t checked against Paystack yet, and live widgets that refresh by themselves need the app store version. Until then, the wallpaper maker puts their numbers on the lock screen.</div>
 </aside>
 </main>
 
 <style>
 .foot{text-align:center;padding:10px 16px 34px;font-size:14px;color:var(--sub)}.foot b{color:var(--ink);letter-spacing:.5px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20;padding:16px}
-.modal.on{display:grid}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
 .mbox{background:#fff;color:#111;border-radius:22px;padding:16px;max-width:380px;width:100%;max-height:92vh;overflow:auto;text-align:center}
-.mbox img{width:62%;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.mbox p{font-size:15px;margin:0 0 12px}
+.mbox img{width:62%;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.mbox p{font-size:15px;margin:0 0 12px}
 .mbox button{min-height:48px;width:100%;border:0;border-radius:14px;background:#0b7a45;color:#fff;font-weight:700}
 </style>
 <footer class="foot">created by <b>mundwebb</b></footer>
@@ -289,31 +348,90 @@ const PAYSTACK_LINK = "";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mem = {};
-const store = {
-  get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},
-  set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
-};
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}} };
+const dstr = d => { d = new Date(d); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+
+// ---- Words from great minds (public-domain texts and well-known sayings) ----
+const QUOTES = [
+ ["Beware of little expenses; a small leak will sink a great ship.","Benjamin Franklin"],
+ ["If you would be wealthy, think of saving as well as getting.","Benjamin Franklin, The Way to Wealth"],
+ ["He that goes a borrowing goes a sorrowing.","Benjamin Franklin, The Way to Wealth"],
+ ["Industry pays debts, while despair increaseth them.","Benjamin Franklin, The Way to Wealth"],
+ ["Lost time is never found again.","Benjamin Franklin"],
+ ["It is not the man who has too little, but the man who craves more, that is poor.","Seneca"],
+ ["Annual income twenty pounds, annual expenditure nineteen nineteen and six, result happiness. Annual income twenty pounds, annual expenditure twenty pounds ought and six, result misery.","Charles Dickens, David Copperfield"],
+ ["There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.","Proverbs 21:20 (KJV)"],
+ ["Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.","Proverbs 13:11 (KJV)"],
+ ["The liberal soul shall be made fat: and he that watereth shall be watered also himself.","Proverbs 11:25 (KJV)"],
+ ["Go to the ant, thou sluggard; consider her ways, and be wise.","Proverbs 6:6 (KJV)"],
+ ["The rich ruleth over the poor, and the borrower is servant to the lender.","Proverbs 22:7 (KJV)"],
+ ["It is more blessed to give than to receive.","Acts 20:35 (KJV)"],
+ ["Price is what you pay; value is what you get.","Warren Buffett"],
+ ["Someone's sitting in the shade today because someone planted a tree a long time ago.","Warren Buffett"],
+ ["Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1.","Warren Buffett"],
+ ["The man who dies thus rich dies disgraced.","Andrew Carnegie, The Gospel of Wealth"],
+ ["Live like no one else now, so later you can live like no one else.","Dave Ramsey"],
+ ["Do not save what is left after spending; spend what is left after saving.","Popular saying"],
+ ["A budget is telling your money where to go instead of wondering where it went.","Popular saying"],
+ ["Money is a good servant but a bad master.","Proverb"],
+ ["Little by little, the bird builds its nest.","Proverb"],
+ ["No one tests the depth of a river with both feet.","African proverb"],
+ ["Save first. Spend second. Give with a plan. Repeat.","Naira Brain money rule"],
+ ["Every naira needs a job before the month starts.","Naira Brain money rule"]
+];
+const qHTML = q => `<p>“${esc(q[0])}”</p><cite>— ${esc(q[1])}</cite>`;
+const dayIdx = Math.floor(Date.now()/864e5) % QUOTES.length;
+let qi = dayIdx;
+$("payQuote").innerHTML = qHTML(QUOTES[dayIdx]); $("qCount").textContent = QUOTES.length;
+
+// ---- Money School ----
+const LV = ["Know your money","Budget like a boss","Build your safety net","Dodge the traps","Grow it","Give and live free"];
+const LS = [
+ [1,"Needs vs wants","A need keeps you alive, safe or able to work: food, rent, transport, light, school. A want makes life sweeter: new kicks, outings, the latest phone. Wants aren’t bad — they just come after needs are covered.","Which one is a need?",["New sneakers","Rent","Netflix"],1,"Rent keeps a roof over your head. The others can wait."],
+ [1,"Small leaks sink ships","Small daily spends add up fast. ₦1,500 on snacks and drinks every day looks like nothing, but it becomes a big number by month end. Tracking every naira shows you the leaks.","₦1,500 a day for 30 days is…",["₦15,000","₦45,000","₦4,500"],1,"1,500 × 30 = ₦45,000 — that could be a whole savings goal."],
+ [1,"Pay yourself first","Most people save whatever is left — and nothing is left. Flip it: the moment money lands, move your savings out first, then live on the rest. Even 10% is a strong start.","When should you save?",["At month end, from what’s left","As soon as money comes in","Only after a big alert"],1,"Save first, spend after. Leftovers rarely happen."],
+ [2,"The 50/30/20 split","A simple plan: about 50% for needs, 30% for wants and 20% for savings. If money is tight, start smaller — 70/20/10 still builds the habit. The point is to decide before you spend.","You earn ₦100,000. Saving 20% means…",["₦2,000","₦20,000","₦50,000"],1,"20% of ₦100,000 is ₦20,000."],
+ [2,"Your daily limit","Take what you plan to spend this month and divide by the days in the month. That’s your daily limit. Naira Brain’s circle widget shows how close you are each day.","₦90,000 to spend in a 30-day month gives a daily limit of…",["₦3,000","₦9,000","₦300"],0,"90,000 ÷ 30 = ₦3,000 a day."],
+ [2,"Plan for December","Festive season, owambe, aso ebi and travel come every year, yet they catch people off guard. Save a little each month in a separate goal so December doesn’t empty you out by January.","The best time to plan for December is…",["In December","Early in the year, bit by bit","After January salary"],1,"Small monthly amounts beat one big painful hit."],
+ [3,"Emergency fund","Life happens: sickness, a broken phone, a lost job. An emergency fund covers it without borrowing. Aim for 3–6 months of your essential costs. Start with one month, then build.","An emergency fund is for…",["A sudden flash sale","Unexpected, urgent costs","A night out"],1,"Real emergencies only — that’s what keeps it there when you need it."],
+ [3,"Out of sight, out of mind","Money sitting in your spending account gets spent. Keep savings in a separate account or savings app, ideally one that’s a little hard to withdraw from.","Why keep savings separate?",["So it’s harder to spend by mistake","Because banks require it","To impress people"],0,"Distance protects your savings from impulse spending."],
+ [3,"Ajo, esusu and cooperatives","Group saving is an old Naija tradition that builds discipline. It works best with people you truly trust, clear written rules, and a coordinator with a good record. Never put in money you can’t afford to wait for.","What makes an ajo safer?",["A big group of strangers","Trusted people and clear written rules","Higher contributions"],1,"Trust and clear rules protect everyone’s money."],
+ [4,"The loan app trap","Quick loan apps can charge very high interest and use harsh recovery tactics. Borrow only for true emergencies, read the full cost first, and check the lender is approved by the FCCPC.","Before taking a quick loan you should…",["Accept and read later","Check the full cost and that the lender is approved","Take two to be safe"],1,"Know the full cost and who you’re dealing with."],
+ [4,"Double your money? Run.","If someone promises guaranteed high returns fast — ‘invest ₦50k, get ₦100k in a month’ — it is almost always a scam or Ponzi scheme. Remember MMM: early people get paid with later people’s money until it collapses.","A ‘guaranteed 100% profit in 30 days’ offer is…",["A smart opportunity","A big red flag","Normal for crypto"],1,"Guaranteed, fast, huge returns = red flag every time."],
+ [4,"Good debt vs bad debt","Debt that helps you earn more — tools for your business or a course that raises your income — can make sense if you can repay. Debt for things that lose value, like parties or showing off, makes you poorer.","Which is more likely ‘good debt’?",["Loan for a birthday party","Loan for equipment that earns you money","Loan for a new phone to flex"],1,"It pays for itself by helping you earn."],
+ [5,"Inflation eats idle cash","When prices rise, the same naira buys less. If prices go up 20% in a year, ₦100,000 then buys only about what ₦83,000 buys today. Saving is step one; making savings grow is step two.","When prices rise, money kept idle…",["Buys more","Buys less","Stays the same"],1,"Rising prices shrink what idle cash can buy."],
+ [5,"Risk and return","Money market funds, treasury bills and shares can grow money, each with different risks. Higher possible returns usually come with higher risk. Learn first, start small, and never invest money you’ll need soon. This is education, not financial advice.","Higher possible returns usually mean…",["Lower risk","Higher risk","No risk"],1,"Return and risk tend to travel together."],
+ [5,"Growth on growth","Compounding means your returns start earning returns too. The earlier and more steadily you save, the more time does the heavy lifting. Consistency beats big one-off amounts.","What makes compounding strongest?",["Starting late with a big amount","Starting early and staying consistent","Withdrawing often"],1,"Time plus consistency is the secret."],
+ [6,"Plan your giving","Giving is powerful — to God, family and people in need. Plan it like any other line in your budget, as a fixed amount or a percentage, so you give with joy and still meet your own needs.","Planned giving helps you…",["Give without going broke","Give less","Avoid giving"],0,"A plan lets you give generously and keep giving."],
+ [6,"Family requests, wisely","Supporting family is part of who we are, but endless requests can drain you. Set a monthly family amount, be honest about it, and help in ways that build — school fees or a small business — not only quick spends.","A healthy way to handle many family requests is…",["Say yes to everything","Set a monthly family amount","Ignore everyone"],1,"A clear amount lets you help without sinking."],
+ [6,"Think long term","Your future self needs you today. If you work, check your pension (RSA) and keep it active. Build assets slowly, protect your health, and let today’s discipline buy tomorrow’s freedom.","Today’s discipline buys…",["Tomorrow’s freedom","Nothing","Only stress"],0,"Small sacrifices now become big freedom later."]
+].map(([lv,t,b,q,o,a,w],i)=>({id:i,lv,t,b,q,o,a,w}));
+const RANKS = [[0,"Spender"],[60,"Tracker"],[160,"Planner"],[300,"Saver"],[460,"Builder"],[620,"Money Boss"],[760,"Odogwu of Money"]];
+const TIPS_S = ["Save the day money lands — before data, before food.","Round up: spent ₦2,600? Save ₦400 to make it ₦3,000.","Cook more, buy food less — ₦1,000 saved a day is ₦30,000 a month.","Wait 48 hours before any want above your daily limit.","Buy foodstuff in bulk with friends and share the cost.","Remove saved cards from shopping apps to slow impulse buys.","Name your goals — ‘Laptop’, ‘Rent 2027’. Named goals get funded.","Got a raise or new income? Save half of the increase.","Do one no-spend day every week.","Sell what you don’t use: clothes, gadgets, old phones."];
+const TIPS_G = ["Decide your giving amount at the start of the month.","Give from a separate Giving goal so it never touches rent money.","Give in ways that last: school fees, tools, a small business start.","It’s okay to say ‘not this month’ kindly.","Keep a little in the giving pot for surprises — a friend in need.","Track your giving too, so you can see the good you’ve done."];
+$("tipsS").innerHTML = TIPS_S.map(t=>`<li>${t}</li>`).join(""); $("tipsG").innerHTML = TIPS_G.map(t=>`<li>${t}</li>`).join("");
+$("qlist").innerHTML = QUOTES.map(q=>`<blockquote class="qt">${qHTML(q)}</blockquote>`).join("");
 
 // ---- Themes ----
 const THEMES = [
   {id:"milk",n:"Milk",d:"Default, calm",bg:"#f7f3ea",card:"#fffdf8",ink:"#1b1a17",sub:"#6b665c",acc:"#0b7a45",acc2:"#c9a227",line:"#e7e0d1",on:"#fff"},
+  {id:"dark",n:"Dark",d:"Easy on the eyes",bg:"#121212",card:"#1d1d1f",ink:"#f2f2f2",sub:"#9a9a9f",acc:"#34c77b",acc2:"#e7c45a",line:"#2e2e31",on:"#0b1a10"},
+  {id:"naija",n:"Naija Green",d:"Green-white-green",bg:"#f2f9f4",card:"#ffffff",ink:"#0e2a1a",sub:"#4f6b5a",acc:"#008751",acc2:"#008751",line:"#d4e9da",on:"#fff",pat:"linear-gradient(90deg,#008751 0 6px,transparent 6px calc(100% - 6px),#008751 calc(100% - 6px))"},
   {id:"white",n:"White",d:"Clean and bright",bg:"#ffffff",card:"#f5f6f7",ink:"#111111",sub:"#5d6470",acc:"#111111",acc2:"#0b7a45",line:"#e4e6e9",on:"#fff"},
   {id:"day",n:"Day",d:"Clear sky",bg:"#e8f3ff",card:"#ffffff",ink:"#0d2236",sub:"#50657a",acc:"#1667d9",acc2:"#f2a516",line:"#d3e3f3",on:"#fff"},
   {id:"warm",n:"Warm",d:"Harmattan glow",bg:"#f5e4d1",card:"#fff6ec",ink:"#2b1d12",sub:"#7a5f48",acc:"#c2561b",acc2:"#8a5a2b",line:"#e8d0b6",on:"#fff"},
-  {id:"dark",n:"Dark",d:"Easy on the eyes",bg:"#121212",card:"#1d1d1f",ink:"#f2f2f2",sub:"#9a9a9f",acc:"#34c77b",acc2:"#e7c45a",line:"#2e2e31",on:"#0b1a10"},
   {id:"night",n:"Night",d:"Deep blue calm",bg:"#0b1026",card:"#151b3a",ink:"#e8ecff",sub:"#8f98c7",acc:"#7aa2ff",acc2:"#ffd36e",line:"#252c55",on:"#0b1026"},
-  {id:"naija",n:"Naija Green",d:"Green-white-green",bg:"#f2f9f4",card:"#ffffff",ink:"#0e2a1a",sub:"#4f6b5a",acc:"#008751",acc2:"#008751",line:"#d4e9da",on:"#fff",pat:"linear-gradient(90deg,#008751 0 6px,transparent 6px calc(100% - 6px),#008751 calc(100% - 6px))"},
   {id:"ankara",n:"Ankara",d:"Bold wax print",bg:"#fff2dc",card:"#ffffff",ink:"#2a1206",sub:"#74503a",acc:"#e0451f",acc2:"#1f7a8c",line:"#f0d6ae",on:"#fff",pat:"radial-gradient(circle at 12px 12px,rgba(224,69,31,.16) 5px,transparent 6px) 0 0/34px 34px,radial-gradient(circle at 29px 29px,rgba(31,122,140,.16) 4px,transparent 5px) 0 0/34px 34px"},
   {id:"adire",n:"Adire",d:"Indigo tie-dye",bg:"#0f1d3a",card:"#172a50",ink:"#eef2ff",sub:"#a8b6db",acc:"#8fb0ff",acc2:"#e8e2d0",line:"#273d6e",on:"#0f1d3a",pat:"repeating-radial-gradient(circle at 0 0,transparent 0 18px,rgba(255,255,255,.05) 18px 20px)"},
   {id:"danfo",n:"Danfo",d:"Lagos yellow",bg:"#ffd400",card:"#fff4a8",ink:"#111111",sub:"#4b4300",acc:"#111111",acc2:"#e30613",line:"#e6c000",on:"#ffd400",pat:"repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.9) 46px 50px) 0 100%/100% 50px no-repeat"},
   {id:"owambe",n:"Owambe Gold",d:"Party mode",bg:"#1a1305",card:"#271d09",ink:"#fbf3dc",sub:"#c9b98a",acc:"#e3b341",acc2:"#d94fb0",line:"#3d2e11",on:"#1a1305"},
   {id:"eko",n:"Eko Sunset",d:"Bar Beach evening",bg:"#2a0f1e",card:"#3a1729",ink:"#ffeef3",sub:"#d7a3b5",acc:"#ff7a45",acc2:"#ffc24b",line:"#542339",on:"#2a0f1e"}
 ];
+const FREE_THEMES = 3;
 function applyTheme(id){
   const t = THEMES.find(x=>x.id===id) || THEMES[0], a = $("app");
   for (const k of ["bg","card","ink","sub","acc","acc2","line","on"]) a.style.setProperty("--a-"+k, t[k]);
-  $("pat").style.background = t.pat || "none";
-  return t;
+  $("pat").style.background = t.pat || "none"; return t;
 }
 
 // ---- Encryption: PBKDF2 → AES-GCM 256 ----
@@ -329,34 +447,42 @@ async function seal(){
   if (!S || S.demo) return;
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = await crypto.subtle.encrypt({name:"AES-GCM",iv}, KEY, te.encode(JSON.stringify(S)));
-  store.set("nb_vault_"+USER, JSON.stringify({v:1,salt:b64(SALT),iv:b64(iv),ct:b64(ct)}));
+  store.set("nb_vault_"+USER, JSON.stringify({v:2,salt:b64(SALT),iv:b64(iv),ct:b64(ct)}));
 }
 async function open(user, pin){
   const raw = store.get("nb_vault_"+user); if (!raw) throw new Error("No vault with that username on this phone.");
-  const box = JSON.parse(raw); SALT = unb64(box.salt);
-  KEY = await keyFrom(pin, SALT);
+  const box = JSON.parse(raw); SALT = unb64(box.salt); KEY = await keyFrom(pin, SALT);
   try { S = JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)}, KEY, unb64(box.ct)))); }
   catch(e){ KEY = null; throw new Error("Wrong PIN. Try again."); }
-  USER = user;
+  USER = user; fill(S);
+}
+function fill(s){ // older vaults get the new sections
+  s.goals ??= []; s.dep ??= []; s.wk ??= Array(52).fill(false); s.ns ??= []; s.xp ??= 0; s.done ??= {}; s.act ??= [];
+  s.w = Object.assign({ring:true,rect:true,inline:false,top:false,goal:false,s:true,m:true,l:false,g:false}, s.w||{});
 }
 
 // ---- Screens ----
-function go(id){ for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id===id); $("app").scrollIntoView({block:"nearest"}); }
+function go(id){ for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id===id); document.body.classList.toggle("inapp", id==="s-app"); $("app").scrollIntoView({block:"nearest"}); }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 $("payBtn").onclick = e => {
   if (PAYSTACK_LINK) { $("payBtn").href = PAYSTACK_LINK; $("payBtn").target = "_blank"; return; }
-  e.preventDefault(); $("payNote").textContent = "Paystack link not added yet — paste it into PAYSTACK_LINK at the bottom of this page.";
+  e.preventDefault(); $("payNote").textContent = "Payment link coming soon — check back shortly.";
 };
 $("paidBtn").onclick = () => go("s-make");
 $("toLogin").onclick = () => go("s-login");
 $("demoBtn").onclick = () => { USER = "Guest"; S = sample(); S.demo = true; enter(); };
-
 function sample(){
   const d = n => { const x = new Date(); x.setDate(x.getDate()-n); return x.getTime(); };
-  return {name:"Guest",theme:"milk",budget:150000,os:"ios",w:{ring:true,rect:true,inline:true,top:false,s:true,m:true,l:false},
-    items:[[0,"Suya",2500,"₦","Food"],[0,"Bolt to campus",4000,"₦","Transport"],[0,"MTN data",1500,"₦","Data & Airtime"],[1,"Prepaid light",10000,"₦","Bills"],[1,"Jollof and chicken",3500,"₦","Food"],[2,"Sunday offering",2000,"₦","Giving"],[3,"Netflix",20,"$","Fun"],[4,"Keke",800,"₦","Transport"],[5,"Shawarma",4500,"₦","Food"],[6,"Sent to mum",15000,"₦","Family"]]
-      .map(([n,note,amt,cur,cat],i)=>({id:i+1,t:d(n)-i*6e5,note,amt,cur,cat}))};
+  const s = {name:"Guest",theme:"milk",budget:150000,os:"ios",
+    items:[[0,"Suya",2500,"₦","Food"],[0,"Bolt to campus",4000,"₦","Transport"],[0,"MTN data",1500,"₦","Data & Airtime"],[1,"Prepaid light",10000,"₦","Bills"],[1,"Jollof and chicken",3500,"₦","Food"],[2,"Sunday offering",2000,"₦","Giving"],[3,"Netflix",20,"$","Fun"],[2,"New cap",6500,"₦","Shopping"],[3,"Keke",800,"₦","Transport"],[6,"Sent to mum",15000,"₦","Family"]]
+      .map(([n,note,amt,cur,cat],i)=>({id:i+1,t:d(n)-i*6e5,note,amt,cur,cat})),
+    goals:[{id:1,n:"Rent 2027",tg:400000,sv:85000,k:"save"},{id:2,n:"Studio mic",tg:120000,sv:30000,k:"save"},{id:3,n:"Church and family",tg:20000,sv:5000,k:"give"}],
+    dep:[{t:d(2),amt:15000}], wk:Array(52).fill(false).map((_,i)=>i<6), ns:[dstr(d(3))], xp:0, done:{}, act:[dstr(d(0)),dstr(d(1)),dstr(d(2))]};
+  fill(s); s.w.goal = true; return s;
 }
+const locked = () => { $("lockM").classList.add("on"); };
+$("lockClose").onclick = () => $("lockM").classList.remove("on");
+$("lockPay").onclick = () => { $("lockM").classList.remove("on"); lockOut(); };
 
 $("makeF").onsubmit = async e => {
   e.preventDefault();
@@ -369,7 +495,7 @@ $("makeF").onsubmit = async e => {
   if (store.get("nb_vault_"+u)) return err.textContent = "That username already has a vault on this phone.";
   err.textContent = "Sealing your vault…";
   SALT = crypto.getRandomValues(new Uint8Array(16)); KEY = await keyFrom(p, SALT); USER = u;
-  S = {name:u,ref,theme:"milk",budget:bud,os:"ios",w:{ring:true,rect:true,inline:false,top:false,s:true,m:true,l:false},items:[],created:Date.now()};
+  S = {name:u,ref,theme:"milk",budget:bud,os:"ios",items:[],created:Date.now()}; fill(S);
   await seal(); err.textContent = ""; e.target.reset(); enter();
 };
 $("logF").onsubmit = async e => {
@@ -377,21 +503,23 @@ $("logF").onsubmit = async e => {
   try { await open($("lUser").value.trim().toLowerCase(), $("lPin").value); err.textContent = ""; e.target.reset(); enter(); }
   catch(x){ err.textContent = x.message; }
 };
-$("logout").onclick = () => { S = KEY = SALT = USER = null; applyTheme("milk"); go("s-pay"); };
+function lockOut(){ S = KEY = SALT = USER = null; applyTheme("milk"); go("s-pay"); }
+$("logout").onclick = lockOut;
 
 // ---- Money logic ----
 const CATS = {
-  "Food":["suya","amala","rice","jollof","bread","shawarma","chop","food","eba","puff","chicken","fufu","pepper soup","noodles","indomie","beans","plantain","dodo","snacks","drink","water","fish","meat","garri","yam","egg"],
+  "Food":["suya","amala","rice","jollof","bread","shawarma","chop","food","eba","puff","chicken","fufu","pepper soup","noodles","indomie","beans","plantain","dodo","snacks","drink","water","fish","meat","garri","yam","egg","foodstuff"],
   "Transport":["bolt","uber","okada","keke","danfo","bus","fuel","petrol","taxi","transport","fare","indrive"],
   "Data & Airtime":["data","airtime","mtn","glo","airtel","9mobile","recharge","wifi"],
   "Bills":["nepa","light","phcn","prepaid","dstv","gotv","rent","bill","electric","generator","diesel","gas","subscription"],
-  "Giving":["offering","tithe","church","mosque","gift","seed","donation"],
+  "Giving":["offering","tithe","church","mosque","gift","seed","donation","charity"],
   "Family":["mum","mom","dad","family","sister","brother","sent to","send","home"],
-  "Fun":["club","owambe","outing","aso ebi","netflix","spotify","party","cinema","game","ps5","apple music"],
-  "Shopping":["shoe","clothes","shirt","cap","perfume","market","jumia","konga","bag","hair","barber"],
+  "Fun":["club","owambe","outing","aso ebi","netflix","spotify","party","cinema","game","ps5","apple music","bet"],
+  "Shopping":["shoe","clothes","shirt","cap","perfume","market","jumia","konga","bag","hair","barber","sneaker"],
   "Health":["drug","pharmacy","hospital","clinic","test"],
   "School":["school","fees","handout","book","print","project","exam"]
 };
+const NEED = ["Food","Transport","Data & Airtime","Bills","Family","Health","School"];
 const COL = {"Food":"#e0451f","Transport":"#1667d9","Data & Airtime":"#f2a516","Bills":"#6b4bd6","Giving":"#0b7a45","Family":"#d94fb0","Fun":"#14a3a3","Shopping":"#8a5a2b","Health":"#d6342c","School":"#3d6b2f","Other":"#7d7d7d"};
 const catOf = s => { s = s.toLowerCase(); for (const [c,ws] of Object.entries(CATS)) if (ws.some(w=>s.includes(w))) return c; return "Other"; };
 const fmt = (n,c="₦") => c + Math.round(n).toLocaleString("en-NG");
@@ -409,32 +537,52 @@ function parse(text){
   }
   return out;
 }
-const sameDay = (a,b) => new Date(a).toDateString() === new Date(b).toDateString();
+const sameDay = (a,b) => dstr(a) === dstr(b);
+const inMonth = t => { const d = new Date(t), n = new Date(); return d.getMonth()===n.getMonth() && d.getFullYear()===n.getFullYear(); };
 function stats(){
-  const now = new Date(), its = S.items, ng = its.filter(i=>i.cur==="₦");
+  const now = new Date(), ng = S.items.filter(i=>i.cur==="₦");
   const today = ng.filter(i=>sameDay(i.t,now)).reduce((a,i)=>a+i.amt,0);
-  const month = ng.filter(i=>{const d=new Date(i.t);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
-  const mTot = month.reduce((a,i)=>a+i.amt,0), by = {};
+  const month = ng.filter(i=>inMonth(i.t)), mTot = month.reduce((a,i)=>a+i.amt,0), by = {};
   month.forEach(i=>by[i.cat]=(by[i.cat]||0)+i.amt);
   const cats = Object.entries(by).sort((a,b)=>b[1]-a[1]);
-  const week = [...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {l:"SMTWTFS"[d.getDay()],v:ng.filter(i=>sameDay(i.t,d)).reduce((a,i)=>a+i.amt,0)}});
-  const other = {}; its.filter(i=>i.cur!=="₦").forEach(i=>other[i.cur]=(other[i.cur]||0)+i.amt);
-  const daily = S.budget ? S.budget/new Date(now.getFullYear(),now.getMonth()+1,0).getDate() : 0;
-  return {today,mTot,cats,week,other,daily,pct:S.budget?Math.min(100,mTot/S.budget*100):0};
+  const week = [...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return ng.filter(i=>sameDay(i.t,d)).reduce((a,i)=>a+i.amt,0)});
+  const other = {}; S.items.filter(i=>i.cur!=="₦").forEach(i=>other[i.cur]=(other[i.cur]||0)+i.amt);
+  const dim = new Date(now.getFullYear(),now.getMonth()+1,0).getDate(), daily = S.budget ? S.budget/dim : 0;
+  const need = month.filter(i=>NEED.includes(i.cat)).reduce((a,i)=>a+i.amt,0), give = by.Giving||0, want = mTot-need-give;
+  const savedM = S.dep.filter(d=>inMonth(d.t)).reduce((a,d)=>a+d.amt,0);
+  return {today,mTot,cats,week,other,daily,dim,need,want,give,savedM,pct:S.budget?Math.min(100,mTot/S.budget*100):0};
 }
+function score(st){
+  const now = new Date(); let pace = 20;
+  if (S.budget){ const exp = S.budget*now.getDate()/st.dim; pace = st.mTot<=exp ? 40 : Math.max(0, 40-(st.mTot-exp)/exp*80); }
+  const save = st.savedM>0 ? 15+Math.min(15, st.savedM/((S.budget||100000)*.2)*15) : 0;
+  const learn = Object.keys(S.done).length/LS.length*20;
+  const ns = Math.min(10, S.ns.filter(d=>{const [y,m]=d.split("-");return +y===now.getFullYear()&&+m===now.getMonth()+1}).length*2.5);
+  return {n:Math.round(pace+save+learn+ns), pace, save, learn};
+}
+function act(){ const t = dstr(Date.now()); if (!S.act.includes(t)) S.act.push(t); }
+function streak(){ let n = 0; const d = new Date(); if (!S.act.includes(dstr(d))) d.setDate(d.getDate()-1); while (S.act.includes(dstr(d))) { n++; d.setDate(d.getDate()-1); } return n; }
 
 function renderHome(){
-  const st = stats();
-  $("hello").innerHTML = `Hello, ${esc(S.name)}<small>${S.demo?"Demo vault — sample numbers, nothing is saved":"Vault open · encrypted on this phone"}</small>`;
+  const st = stats(), sc = score(st);
+  $("hello").innerHTML = `Hello, ${esc(S.name)}<small>${S.demo?"Free peek — sample numbers, nothing is saved":"Vault open · encrypted on this phone"}</small>`;
   $("today").textContent = fmt(st.today);
   $("monthTxt").textContent = "This month " + fmt(st.mTot);
-  $("budTxt").textContent = S.budget ? `${Math.round(st.pct)}% of ${fmt(S.budget)}` : "No budget set";
+  $("budTxt").textContent = S.budget ? `${Math.round(st.pct)}% of ${fmt(S.budget)} limit` : "No monthly limit set";
   $("budBar").style.width = st.pct + "%";
   const o = Object.entries(st.other); $("otherCur").textContent = o.length ? "Also spent: " + o.map(([c,v])=>fmt(v,c)).join(" · ") : "";
+  $("dayQuote").innerHTML = qHTML(QUOTES[qi]);
+  $("scoreRing").style.setProperty("--p", sc.n+"%"); $("scoreN").textContent = sc.n;
+  const tip = sc.pace<25 ? "You’re spending faster than your limit allows — slow down this week." : sc.save===0 ? "Move something into a goal this month to boost your score." : sc.learn<10 ? "Finish a Money School lesson to climb higher." : "Strong month. Keep stacking.";
+  $("scoreTxt").textContent = `Out of 100, from your spending pace, saving, learning and no-spend days. ${tip}`;
+  const tot = st.need+st.want+st.give || 1;
+  $("nwBar").innerHTML = `<i style="width:${st.need/tot*100}%;background:#1667d9"></i><i style="width:${st.want/tot*100}%;background:#e0451f"></i><i style="width:${st.give/tot*100}%;background:#0b7a45"></i>`;
+  $("nwLeg").innerHTML = `<span style="--c:#1667d9">Needs ${fmt(st.need)}</span><span style="--c:#e0451f">Wants ${fmt(st.want)}</span><span style="--c:#0b7a45">Giving ${fmt(st.give)}</span>`;
   $("cats").innerHTML = st.cats.length ? st.cats.map(([c,v])=>`<div class="cbar"><span>${esc(c)}</span><div class="meter" style="margin:0"><i style="width:${v/st.cats[0][1]*100}%;background:${COL[c]}"></i></div><span>${fmt(v)}</span></div>`).join("") : `<p class="empty">Nothing yet this month.</p>`;
   const rec = [...S.items].sort((a,b)=>b.t-a.t).slice(0,12);
   $("list").innerHTML = rec.length ? rec.map(i=>`<div class="row"><span class="dot" style="background:${COL[i.cat]||COL.Other}">${esc(i.cat.slice(0,2))}</span><span><b>${esc(i.note)}</b><small>${esc(i.cat)} · ${new Date(i.t).toLocaleDateString("en-NG",{day:"numeric",month:"short"})}</small></span><span class="amt">${fmt(i.amt,i.cur)}</span><button class="x" data-del="${i.id}" aria-label="Delete ${esc(i.note)}">×</button></div>`).join("") : `<p class="empty">Type your first spending above — e.g. “amala 2000”.</p>`;
 }
+$("nextQ").onclick = () => { qi = (qi+1) % QUOTES.length; $("dayQuote").innerHTML = qHTML(QUOTES[qi]); };
 $("quick").innerHTML = ["Bolt 3500","Data 1500","Suya 2k","Light 5000","Offering 1000"].map(q=>`<button type="button" class="chip">${q}</button>`).join("");
 $("quick").onclick = e => { if (e.target.classList.contains("chip")) { $("say").value = ($("say").value ? $("say").value + ", " : "") + e.target.textContent; $("say").focus(); } };
 let undoFn = null, tt;
@@ -443,81 +591,145 @@ $("undo").onclick = () => { if (undoFn) { undoFn(); undoFn = null; } $("toast").
 $("addF").onsubmit = async e => {
   e.preventDefault(); const add = parse($("say").value);
   if (!add.length) return toast("Add an amount — e.g. “bolt 4k”");
-  S.items.push(...add); $("say").value = ""; await save();
-  toast(`Added ${add.length} · ${add.map(a=>fmt(a.amt,a.cur)).join(", ")}`, async () => { S.items = S.items.filter(i=>!add.includes(i)); await save(); });
+  S.items.push(...add); act(); $("say").value = ""; await save();
+  toast(`Added ${add.map(a=>fmt(a.amt,a.cur)).join(", ")}`, async () => { S.items = S.items.filter(i=>!add.includes(i)); await save(); });
 };
 $("list").onclick = async e => {
   const id = e.target.dataset.del; if (!id) return;
   const it = S.items.find(i=>String(i.id)===id); S.items = S.items.filter(i=>i!==it); await save();
   toast(`Deleted ${it.note}`, async () => { S.items.push(it); await save(); });
 };
+$("ckBtn").onclick = () => {
+  const p = parseInt($("ckP").value.replace(/\D/g,""),10), v = $("ckV"); if (!p) { v.textContent = "Enter a price first."; v.classList.add("on"); return; }
+  const st = stats(), left = S.budget ? Math.max(0, S.budget - st.mTot) : 0, days = st.daily ? p/st.daily : 0, need = $("ckT").value === "need";
+  let msg = st.daily ? `That’s ${days.toFixed(1)} days of your daily limit${S.budget?` and ${left?Math.round(p/left*100):100}% of what’s left this month`:""}. ` : "";
+  msg += need ? (S.budget && p>left ? "It’s a need but it’s over what’s left — cut a want somewhere first." : "It’s a need. Buy it, then log it here.")
+              : (days>3 || (S.budget && p>left*.3) ? "Wait 48 hours. Still want it? Make it a goal and save for it." : "Fine from your fun money — enjoy it guilt-free.");
+  v.textContent = msg; v.classList.add("on");
+};
 async function save(){ await seal(); renderAll(); }
 
-// ---- Themes UI ----
-function renderThemes(){
-  $("themes").innerHTML = THEMES.map(t=>`<button class="th${S.theme===t.id?" on":""}" data-th="${t.id}" aria-pressed="${S.theme===t.id}"><div class="sw" style="background:${t.pat?t.pat+",":""}${t.bg}"><i style="background:${t.acc}"></i><i style="background:${t.acc2}"></i></div><span>${t.n}<small>${t.d}</small></span></button>`).join("");
+// ---- Save tab ----
+function renderSave(){
+  $("goals").innerHTML = S.goals.length ? S.goals.map(g=>`<div class="goal"><div class="gt"><b>${esc(g.n)}<span class="tag">${g.k==="give"?"Giving":"Saving"}</span></b><span>${fmt(g.sv)} / ${fmt(g.tg)}</span></div><div class="meter"><i style="width:${Math.min(100,g.sv/g.tg*100)}%;background:${g.k==="give"?"var(--a-acc2)":"var(--a-acc)"}"></i></div><div class="add"><input class="in" inputmode="numeric" placeholder="Add ₦" data-gi="${g.id}"><button class="btn sm" data-gadd="${g.id}">Add</button><button class="x" data-gdel="${g.id}" aria-label="Delete goal ${esc(g.n)}">×</button></div></div>`).join("") : `<p class="empty">No goals yet. Name one below — named goals get funded.</p>`;
+  const done = S.wk.reduce((a,v,i)=>a+(v?(i+1)*500:0),0);
+  $("wkTxt").textContent = `Saved ${fmt(done)} of ₦689,000`; $("wkLeft").textContent = `${S.wk.filter(Boolean).length}/52 weeks`;
+  $("wkBar").style.width = done/689000*100 + "%";
+  $("wk").innerHTML = S.wk.map((v,i)=>`<button class="${v?"on":""}" data-wk="${i}" aria-pressed="${v}" aria-label="Week ${i+1}, ₦${(i+1)*500}">${i+1}</button>`).join("");
+  const now = new Date(), nsM = S.ns.filter(d=>{const [y,m]=d.split("-");return +y===now.getFullYear()&&+m===now.getMonth()+1}).length, today = S.ns.includes(dstr(now));
+  $("nsTxt").textContent = `${nsM} no-spend day${nsM===1?"":"s"} this month`;
+  $("nsBtn").textContent = today ? "Logged today — undo" : "Today was a no-spend day";
 }
-$("themes").onclick = async e => { const b = e.target.closest("[data-th]"); if (!b) return; S.theme = b.dataset.th; await save(); };
+$("goalF").onsubmit = async e => {
+  e.preventDefault(); const n = $("gN").value.trim(), tg = parseInt($("gT").value.replace(/\D/g,""),10);
+  if (!n || !tg) return toast("Give the goal a name and a target");
+  S.goals.push({id:Date.now(),n,tg,sv:0,k:$("gK").value}); e.target.reset(); await save();
+};
+$("goals").onclick = async e => {
+  const a = e.target.dataset.gadd, d = e.target.dataset.gdel;
+  if (a) { const inp = document.querySelector(`[data-gi="${a}"]`), v = parseInt(inp.value.replace(/\D/g,""),10); if (!v) return;
+    const g = S.goals.find(x=>String(x.id)===a); g.sv += v; S.dep.push({t:Date.now(),amt:v}); S.xp += 10; act(); await save();
+    toast(g.sv>=g.tg ? `Goal reached: ${g.n}! Well done.` : `${fmt(v)} added to ${g.n}`); }
+  if (d) { const g = S.goals.find(x=>String(x.id)===d); S.goals = S.goals.filter(x=>x!==g); await save(); toast(`Deleted ${g.n}`, async()=>{S.goals.push(g); await save();}); }
+};
+$("wk").onclick = async e => { const i = e.target.dataset.wk; if (i===undefined) return; S.wk[i] = !S.wk[i]; if (S.wk[i]) { S.xp += 10; act(); } await save(); };
+$("nsBtn").onclick = async () => { const t = dstr(Date.now()); if (S.ns.includes(t)) { S.ns = S.ns.filter(x=>x!==t); S.xp = Math.max(0,S.xp-15); } else { S.ns.push(t); S.xp += 15; act(); toast("No-spend day logged. +15 XP"); } await save(); };
 
-// ---- Widgets ----
-const WL = {lock:[["inline","Inline text","Today’s spend above the clock"],["ring","Circle","Today against your daily budget"],["rect","Rectangle","Month spend with budget bar"],["top","Top spend","Your biggest category this month"]],
-  home:[["s","Small","Today’s spend"],["m","Medium","Today plus top 3 categories"],["l","Large","7-day chart and recent spending"]]};
+// ---- School tab ----
+const lvDone = lv => LS.filter(l=>l.lv===lv).every(l=>S.done[l.id]);
+const lvOpen = lv => S.demo ? lv===1 : (lv===1 || lvDone(lv-1));
+function renderSchool(){
+  let r = RANKS[0], nx = null; for (let i=0;i<RANKS.length;i++) if (S.xp>=RANKS[i][0]) { r = RANKS[i]; nx = RANKS[i+1]; }
+  $("rankN").textContent = r[1]; $("xpTxt").textContent = nx ? `${S.xp} XP · ${nx[0]-S.xp} to ${nx[1]}` : `${S.xp} XP · top rank`;
+  $("xpBar").style.width = nx ? (S.xp-r[0])/(nx[0]-r[0])*100+"%" : "100%";
+  $("lesTxt").textContent = `${Object.keys(S.done).length}/${LS.length} lessons done`;
+  const s = streak(); $("strTxt").textContent = `${s}-day streak`;
+  $("levels").innerHTML = LV.map((name,k)=>{ const lv = k+1, op = lvOpen(lv);
+    return `<div class="lvl${op?"":" lock"}"><h3>Level ${lv}: ${name}</h3><small>${op?"3 lessons · up to 120 XP":S.demo?"Premium":"Finish level "+(lv-1)+" to unlock"}</small><div class="ls">${LS.filter(l=>l.lv===lv).map(l=>`<button data-les="${l.id}" class="${S.done[l.id]?"done":""}">${esc(l.t)}<i>${S.done[l.id]?"Done":op?"+40 XP":"Locked"}</i></button>`).join("")}</div></div>`; }).join("");
+}
+$("levels").onclick = e => { const b = e.target.closest("[data-les]"); if (!b) return; const l = LS[b.dataset.les];
+  if (!lvOpen(l.lv)) return S.demo ? locked() : toast(`Finish level ${l.lv-1} first`); openLesson(l); };
+let tries = 0;
+function openLesson(l){
+  tries = 0;
+  $("lesBody").innerHTML = `<div class="lab">Level ${l.lv} · ${LV[l.lv-1]}</div><div class="h2" style="font-size:24px;margin-top:4px">${esc(l.t)}</div><p style="font-size:16px">${esc(l.b)}</p><div class="h2" style="font-size:17px">${esc(l.q)}</div><div id="opts">${l.o.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join("")}</div><p class="note" id="why"></p><button class="btn ghost" id="lesClose">Close</button>`;
+  $("lesson").classList.add("on");
+  $("opts").onclick = async e => { const b = e.target.closest("[data-o]"); if (!b || b.disabled) return; const i = +b.dataset.o;
+    if (i===l.a) { b.classList.add("ok"); document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      const first = !S.done[l.id], gain = first ? (tries===0?40:20) : 0;
+      $("why").innerHTML = `<b>Correct.</b> ${esc(l.w)} ${gain?`+${gain} XP`:""}`;
+      if (first) { S.done[l.id] = true; S.xp += gain; act(); await save(); }
+    } else { tries++; b.classList.add("no"); b.disabled = true; $("why").textContent = "Not quite — try another answer."; } };
+  $("lesClose").onclick = () => $("lesson").classList.remove("on");
+}
+
+// ---- Style tab: themes + widgets ----
+function renderThemes(){
+  $("themes").innerHTML = THEMES.map((t,i)=>{ const lk = S.demo && i>=FREE_THEMES;
+    return `<button class="th${S.theme===t.id?" on":""}" data-th="${t.id}" aria-pressed="${S.theme===t.id}"><div class="sw" style="background:${t.pat?t.pat+",":""}${t.bg}"><i style="background:${t.acc}"></i><i style="background:${t.acc2}"></i></div><span>${t.n}<small>${t.d}</small></span>${lk?"<em>Premium</em>":""}</button>`; }).join("");
+}
+$("themes").onclick = async e => { const b = e.target.closest("[data-th]"); if (!b) return;
+  if (S.demo && THEMES.findIndex(t=>t.id===b.dataset.th)>=FREE_THEMES) return locked(); S.theme = b.dataset.th; await save(); };
+const WL = {lock:[["inline","Inline text","Today’s spend above the clock"],["ring","Circle","Today against your daily limit"],["rect","Rectangle","Month spend with limit bar"],["goal","Goal","Your top goal’s progress"],["top","Top spend","Biggest category this month"]],
+  home:[["s","Small","Today’s spend"],["g","Small goal","Top goal progress"],["m","Medium","Today plus top 3 categories"],["l","Large","7-day chart and recent spending"]]};
 let SC = "lock";
 function renderWidgets(){
-  const t = applyTheme(S.theme), st = stats(), os = S.os, W = S.w, d = new Date();
-  const wall = `background:${t.pat?t.pat+",":""}linear-gradient(160deg,${t.acc} 0%,${t.acc2} 55%,${t.ink===`#111111`?"#333":t.bg} 100%)`;
+  const t = applyTheme(S.theme), st = stats(), os = S.os, W = S.w, d = new Date(), g0 = S.goals.find(g=>g.k==="save") || S.goals[0];
+  const wall = `background:${t.pat?t.pat+",":""}linear-gradient(160deg,${t.acc} 0%,${t.acc2} 55%,${t.ink==="#111111"?"#333":t.bg} 100%)`;
   const ringP = st.daily ? Math.min(100, st.today/st.daily*100) : 0, top = st.cats[0];
   let h = `<div class="${os}" style="position:absolute;inset:0;${wall}"><div class="isl"></div>`;
   if (SC === "lock") {
-    if (W.inline) h += `<div class="inl">₦ ${fmt(st.today).slice(1)} today</div>`;
+    if (W.inline) h += `<div class="inl">${fmt(st.today)} today</div>`;
     h += `<div class="clk"><div class="d">${d.toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"long"})}</div><div class="t">${d.toLocaleTimeString("en-NG",{hour:"numeric",minute:"2-digit",hour12:false})}</div></div><div class="lw">`;
-    if (W.ring) h += `<div class="wg ring" style="background:conic-gradient(rgba(255,255,255,.95) ${ringP}%,rgba(255,255,255,.22) 0)"><div style="width:80%;height:80%;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center">${fmt(st.today).length>7?Math.round(st.today/1000)+"k":fmt(st.today)}<br><small style="font-weight:500;font-size:3cqw">today</small></div></div>`;
-    if (W.rect) h += `<div class="wg rect">Naira Brain<b>${fmt(st.mTot)}</b>${S.budget?Math.round(st.pct)+"% of budget":"this month"}<div class="mt"><i style="width:${st.pct}%"></i></div></div>`;
+    if (W.ring) h += `<div class="wg wring" style="background:conic-gradient(rgba(255,255,255,.95) ${ringP}%,rgba(255,255,255,.22) 0)"><div style="width:80%;height:80%;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center">${st.today>=1e4?Math.round(st.today/1000)+"k":fmt(st.today)}<br><small style="font-weight:500;font-size:3cqw">today</small></div></div>`;
+    if (W.rect) h += `<div class="wg rect">Naira Brain<b>${fmt(st.mTot)}</b>${S.budget?Math.round(st.pct)+"% of limit":"this month"}<div class="mt"><i style="width:${st.pct}%"></i></div></div>`;
+    if (W.goal && g0) h += `<div class="wg rect">${esc(g0.n)}<b>${Math.round(g0.sv/g0.tg*100)}%</b>${fmt(g0.sv)} saved<div class="mt"><i style="width:${Math.min(100,g0.sv/g0.tg*100)}%"></i></div></div>`;
     if (W.top && top) h += `<div class="wg rect">Top this month<b>${esc(top[0])}</b>${fmt(top[1])}</div>`;
     h += `</div>`;
   } else {
-    const card = `background:${t.card};color:${t.ink}`;
-    let g = "";
-    if (W.s) g += `<div class="hw s" style="${card}"><span style="color:${t.acc};font-weight:700">Today</span><b>${fmt(st.today)}</b><span style="color:${t.sub}">${S.budget?"of "+fmt(st.daily)+" a day":"Naira Brain"}</span></div>`;
-    if (!W.s) g += `<i class="ic"></i><i class="ic"></i><i class="ic"></i><i class="ic"></i>`;
-    g += `<i class="ic"></i><i class="ic"></i><i class="ic"></i><i class="ic"></i>`;
-    if (W.m) g += `<div class="hw m" style="${card}"><span style="color:${t.acc};font-weight:700">Naira Brain · this month</span><b>${fmt(st.mTot)}</b>${st.cats.slice(0,3).map(([c,v])=>`<div class="cl"><span>${esc(c)}</span><span>${fmt(v)}</span></div>`).join("")}</div>`;
-    if (W.l) { const mx = Math.max(1,...st.week.map(w=>w.v)); g += `<div class="hw l" style="${card}"><span style="color:${t.acc};font-weight:700">Last 7 days</span><b>${fmt(st.week.reduce((a,w)=>a+w.v,0))}</b><div class="wk">${st.week.map(w=>`<i style="height:${w.v/mx*100}%;background:${t.acc}"></i>`).join("")}</div>${[...S.items].sort((a,b)=>b.t-a.t).slice(0,3).map(i=>`<div class="cl"><span>${esc(i.note)}</span><span>${fmt(i.amt,i.cur)}</span></div>`).join("")}</div>`; }
-    g += `<i class="ic"></i><i class="ic"></i><i class="ic"></i><i class="ic"></i>`;
+    const card = `background:${t.card};color:${t.ink}`, A = `color:${t.acc};font-weight:700`; let g = "", n = 0;
+    if (W.s) { g += `<div class="hw s" style="${card}"><span style="${A}">Today</span><b>${fmt(st.today)}</b><span style="color:${t.sub}">${S.budget?"of "+fmt(st.daily)+" a day":"Naira Brain"}</span></div>`; n++; }
+    if (W.g && g0) { g += `<div class="hw s" style="${card}"><span style="${A}">${esc(g0.n)}</span><b>${Math.round(g0.sv/g0.tg*100)}%</b><span style="color:${t.sub}">${fmt(g0.sv)} of ${fmt(g0.tg)}</span></div>`; n++; }
+    g += `<i class="ic"></i>`.repeat(n===1?2:n===0?4:0) + `<i class="ic"></i>`.repeat(4);
+    if (W.m) g += `<div class="hw m" style="${card}"><span style="${A}">Naira Brain · this month</span><b>${fmt(st.mTot)}</b>${st.cats.slice(0,3).map(([c,v])=>`<div class="cl"><span>${esc(c)}</span><span>${fmt(v)}</span></div>`).join("")}</div>`;
+    if (W.l) { const mx = Math.max(1,...st.week); g += `<div class="hw l" style="${card}"><span style="${A}">Last 7 days</span><b>${fmt(st.week.reduce((a,v)=>a+v,0))}</b><div class="wkc">${st.week.map(v=>`<i style="height:${v/mx*100}%;background:${t.acc}"></i>`).join("")}</div>${[...S.items].sort((a,b)=>b.t-a.t).slice(0,3).map(i=>`<div class="cl"><span>${esc(i.note)}</span><span>${fmt(i.amt,i.cur)}</span></div>`).join("")}</div>`; }
+    g += `<i class="ic"></i>`.repeat(4);
     h += `<div class="hs">${g}</div>`;
   }
   $("ph").innerHTML = h + `</div>`;
-  $("wlist").innerHTML = WL[SC].map(([k,n,dd])=>`<div class="wopt"><span><b>${n}</b><small>${dd}</small></span><button class="sw2" data-w="${k}" aria-pressed="${!!W[k]}" aria-label="Show ${n} widget"></button></div>`).join("");
+  $("wlist").innerHTML = WL[SC].map(([k,nm,dd])=>`<div class="wopt"><span><b>${nm}</b><small>${dd}</small></span><button class="sw2" data-w="${k}" aria-pressed="${!!W[k]}" aria-label="Show ${nm} widget"></button></div>`).join("");
   document.querySelectorAll("#osSeg button").forEach(b=>b.classList.toggle("on", b.dataset.os===os));
   document.querySelectorAll("#scSeg button").forEach(b=>b.classList.toggle("on", b.dataset.sc===SC));
   const ios = os === "ios";
   $("howT").textContent = ios ? "Put it on your iPhone" : "Put it on your Samsung";
   $("how").innerHTML = (ios
-    ? ["In Safari, tap Share → Add to Home Screen. Naira Brain opens like an app.","Tap “Make my lock-screen wallpaper”, press and hold the picture, then Save to Photos.","Settings → Wallpaper → Add New Wallpaper → Photos, pick it.","Live widgets that refresh on their own arrive with the App Store version."]
-    : ["In Chrome, tap ⋮ → Add to Home screen. Naira Brain opens like an app.","Tap “Make my lock-screen wallpaper”, press and hold the picture, then Download image.","Settings → Wallpaper and style → Change wallpapers → Gallery, pick it.","Live widgets that refresh on their own arrive with the Play Store version."]).map(s=>`<li style="margin-bottom:6px">${s}</li>`).join("");
+    ? ["In Safari, tap Share → Add to Home Screen. Naira Brain opens like an app.","Tap “Make my lock-screen wallpaper”, press and hold the picture, then Save to Photos.","Settings → Wallpaper → Add New Wallpaper → Photos, pick it.","Live widgets that update by themselves are coming in the app version."]
+    : ["In Chrome, tap ⋮ → Add to Home screen. Naira Brain opens like an app.","Tap “Make my lock-screen wallpaper”, press and hold the picture, then Download image.","Settings → Wallpaper and style → Change wallpapers → Gallery, pick it.","Live widgets that update by themselves are coming in the app version."]).map(s=>`<li style="margin-bottom:6px">${s}</li>`).join("");
 }
 $("wlist").onclick = async e => { const k = e.target.dataset.w; if (!k) return; S.w[k] = !S.w[k]; await save(); };
 $("osSeg").onclick = async e => { const o = e.target.dataset.os; if (!o) return; S.os = o; await save(); };
 $("scSeg").onclick = e => { const s = e.target.dataset.sc; if (!s) return; SC = s; renderWidgets(); };
 
-// ---- Wallpaper export (canvas → image to press-and-hold) ----
 $("wallBtn").onclick = () => {
   try {
     const t = THEMES.find(x=>x.id===S.theme) || THEMES[0], st = stats(), W = 1206, H = 2622, c = document.createElement("canvas");
-    c.width = W; c.height = H; const x = c.getContext("2d");
+    c.width = W; c.height = H; const x = c.getContext("2d"), F = "'Public Sans',sans-serif";
     const g = x.createLinearGradient(0,0,W*.4,H); g.addColorStop(0,t.acc); g.addColorStop(.55,t.acc2); g.addColorStop(1,t.bg);
     x.fillStyle = g; x.fillRect(0,0,W,H);
-    x.globalAlpha = .08; x.fillStyle = "#fff"; x.font = "800 1300px 'Public Sans',sans-serif"; x.fillText("₦", -60, H*.92); x.globalAlpha = 1;
-    const cx = 80, cy = H*.47, cw = W-160, chh = 820;
-    x.fillStyle = "rgba(0,0,0,.32)"; x.beginPath(); x.roundRect(cx,cy,cw,chh,70); x.fill();
-    x.fillStyle = "#fff"; x.font = "600 52px 'Public Sans',sans-serif"; x.fillText("Naira Brain · spent today", cx+70, cy+120);
-    x.font = "800 170px 'Public Sans',sans-serif"; x.fillText(fmt(st.today), cx+66, cy+300);
-    x.font = "600 50px 'Public Sans',sans-serif"; x.fillText(`This month ${fmt(st.mTot)}${S.budget?"  ·  "+Math.round(st.pct)+"% of "+fmt(S.budget):""}`, cx+70, cy+400);
+    x.globalAlpha = .08; x.fillStyle = "#fff"; x.font = "800 1300px "+F; x.fillText("₦", -60, H*.92); x.globalAlpha = 1;
+    const cx = 80, cy = H*.45, cw = W-160;
+    x.fillStyle = "rgba(0,0,0,.32)"; x.beginPath(); x.roundRect(cx,cy,cw,880,70); x.fill();
+    x.fillStyle = "#fff"; x.font = "600 52px "+F; x.fillText("Naira Brain · spent today", cx+70, cy+120);
+    x.font = "800 170px "+F; x.fillText(fmt(st.today), cx+66, cy+300);
+    x.font = "600 50px "+F; x.fillText(`This month ${fmt(st.mTot)}${S.budget?"  ·  "+Math.round(st.pct)+"% of limit":""}`, cx+70, cy+400);
     x.fillStyle = "rgba(255,255,255,.3)"; x.beginPath(); x.roundRect(cx+70,cy+450,cw-140,28,14); x.fill();
     x.fillStyle = "#fff"; x.beginPath(); x.roundRect(cx+70,cy+450,Math.max(28,(cw-140)*st.pct/100),28,14); x.fill();
-    x.font = "500 46px 'Public Sans',sans-serif";
-    st.cats.slice(0,3).forEach(([n,v],i)=>{ x.fillText(n, cx+70, cy+580+i*72); const s = fmt(v); x.fillText(s, cx+cw-70-x.measureText(s).width, cy+580+i*72); });
-    x.globalAlpha = .75; x.font = "600 38px 'Public Sans',sans-serif"; const f = "created by mundwebb"; x.fillText(f, (W-x.measureText(f).width)/2, H-150);
+    const g0 = S.goals[0]; x.font = "500 46px "+F;
+    if (g0) { x.fillText(`${g0.n}: ${fmt(g0.sv)} of ${fmt(g0.tg)}`, cx+70, cy+580); }
+    const q = QUOTES[qi][0], words = q.split(" "); let line = "", y = cy+(g0?680:600); x.font = "italic 500 40px "+F;
+    for (const w of words) { if (x.measureText(line+w).width > cw-140) { x.fillText(line, cx+70, y); y += 52; line = ""; if (y > cy+840) break; } line += w+" "; }
+    if (y <= cy+840) x.fillText(line, cx+70, y);
+    x.globalAlpha = .75; x.font = "600 38px "+F; const f = "created by mundwebb"; x.fillText(f, (W-x.measureText(f).width)/2, H-150);
     $("wallImg").src = c.toDataURL("image/png"); $("modal").classList.add("on");
   } catch(err){ toast("Couldn’t make the picture on this browser"); }
 };
@@ -528,9 +740,10 @@ document.querySelector(".tabs").onclick = e => {
   const p = e.target.dataset.p; if (!p) return;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.p===p));
   document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on", x.id===p));
+  $("app").scrollIntoView({block:"start"});
 };
-function renderAll(){ applyTheme(S.theme); renderHome(); renderThemes(); renderWidgets(); }
-function enter(){ go("s-app"); renderAll(); }
+function renderAll(){ applyTheme(S.theme); renderHome(); renderSave(); renderSchool(); renderThemes(); renderWidgets(); }
+function enter(){ qi = dayIdx; SC = "lock"; document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.p==="p-home")); document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on", x.id==="p-home")); go("s-app"); renderAll(); }
 
 if (!window.crypto?.subtle) { $("paidBtn").disabled = true; $("payNote").textContent = "This browser can’t encrypt — open the page in Safari or Chrome."; }
 }
