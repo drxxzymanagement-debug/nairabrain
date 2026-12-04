@@ -343,7 +343,7 @@ details ul{margin:8px 0 0;padding-left:20px;font-size:15px}details li{margin-bot
 <script>
 {
 // ---- Settings: paste your Paystack payment link here ----
-const PAYSTACK_LINK = "";
+const PAYSTACK_LINK = "https://paystack.shop/pay/nairabrain";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -464,8 +464,9 @@ function fill(s){ // older vaults get the new sections
 // ---- Screens ----
 function go(id){ for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id===id); document.body.classList.toggle("inapp", id==="s-app"); $("app").scrollIntoView({block:"nearest"}); }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+if (PAYSTACK_LINK) { $("payBtn").href = PAYSTACK_LINK; }
 $("payBtn").onclick = e => {
-  if (PAYSTACK_LINK) { $("payBtn").href = PAYSTACK_LINK; $("payBtn").target = "_blank"; return; }
+  if (PAYSTACK_LINK) return;
   e.preventDefault(); $("payNote").textContent = "Payment link coming soon — check back shortly.";
 };
 $("paidBtn").onclick = () => go("s-make");
@@ -745,6 +746,11 @@ document.querySelector(".tabs").onclick = e => {
 function renderAll(){ applyTheme(S.theme); renderHome(); renderSave(); renderSchool(); renderThemes(); renderWidgets(); }
 function enter(){ qi = dayIdx; SC = "lock"; document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.p==="p-home")); document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on", x.id==="p-home")); go("s-app"); renderAll(); }
 
+// Coming back from Paystack: pick up the reference and open vault setup
+try {
+  const qs = new URLSearchParams(location.search), ref = qs.get("reference") || qs.get("trxref");
+  if (ref) { go("s-make"); $("mRef").value = ref; $("makeErr").textContent = ""; document.querySelector("#s-make .sub").textContent = "Payment received — thank you! Your reference is filled in. Now choose a username and PIN to seal your vault."; history.replaceState(null, "", location.pathname); }
+} catch(e){}
 if (!window.crypto?.subtle) { $("paidBtn").disabled = true; $("payNote").textContent = "This browser can’t encrypt — open the page in Safari or Chrome."; }
 }
 </script>
